@@ -58,11 +58,9 @@ class JobService : Service() {
 
     createChannel()
     try {
-      ServiceCompat.startForeground(
-        this, ONGOING_ID, progressNotification("uploading", 0.0), foregroundType()
-      )
+      startForegroundWithType(progressNotification("uploading", 0.0))
     } catch (e: Exception) {
-      Log.e(TAG, "startForeground failed", e)
+      Log.e(TAG, "startForeground failed: ${e.javaClass.simpleName}: ${e.message}", e)
       finished.set(true)
       JobStore.complete(
         applicationContext,
@@ -206,6 +204,16 @@ class JobService : Service() {
   private fun foregroundType(): Int =
     if (Build.VERSION.SDK_INT >= 35) ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROCESSING
     else ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
+
+  private fun startForegroundWithType(notification: Notification) {
+    val type = foregroundType()
+    Log.i(TAG, "Starting foreground service: sdk=${Build.VERSION.SDK_INT}, type=0x${type.toString(16)}")
+    if (Build.VERSION.SDK_INT >= 29) {
+      startForeground(ONGOING_ID, notification, type)
+    } else {
+      startForeground(ONGOING_ID, notification)
+    }
+  }
 
   private fun notificationManager(): NotificationManager =
     getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager

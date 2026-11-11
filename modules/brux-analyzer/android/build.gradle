@@ -11,6 +11,7 @@ android {
   defaultConfig {
     versionCode 1
     versionName "0.7.10"
+    consumerProguardFiles 'proguard-rules.pro'
   }
   lintOptions {
     abortOnError false

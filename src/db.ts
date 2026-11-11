@@ -78,3 +78,9 @@ export async function saveResult(r: JobResult): Promise<boolean> {
     );
     return inserted;
 }
+
+export async function deleteResult(id: number): Promise<void> {
+    const db = await getDb();
+    await db.runAsync('DELETE FROM results WHERE id = ?', [id]);
+    console.log(`[db] deleted row ${id}`);
+}

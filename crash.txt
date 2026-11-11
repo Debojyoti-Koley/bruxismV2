@@ -1,0 +1,171 @@
+﻿--------- beginning of main
+11-11 14:52:11.895 16993 17032 E FileStrategy: java.io.IOException: Read-only file system
+11-11 14:52:12.839   910   910 E ORMS_HAL: open /sys/devices/platform/soc/soc:oplus-omrg/oplus-omrg0/ruler_enable failed(No such file or directory)
+11-11 14:52:12.891   910   910 E ORMS_HAL: open /sys/devices/platform/soc/soc:oplus-omrg/oplus-omrg0/ruler_enable failed(No such file or directory)
+11-11 14:52:12.891   910   910 E ORMS_HAL: open /sys/devices/platform/soc/soc:oplus-omrg/oplus-omrg0/ruler_enable failed(No such file or directory)
+--------- beginning of system
+11-11 14:52:12.895  1552  3657 E WindowManager: makeSurface ActivityRecord{24e042e u0 com.debojyotikoley.bruxcounter/.MainActivity t63} windowType 2
+11-11 14:52:12.900   910   910 E ORMS_HAL: open /sys/devices/platform/soc/soc:oplus-omrg/oplus-omrg0/ruler_enable failed(No such file or directory)
+11-11 14:52:12.901   910   910 E ORMS_HAL: open /sys/devices/platform/soc/soc:oplus-omrg/oplus-omrg0/ruler_enable failed(No such file or directory)
+11-11 14:52:12.939 23322 23322 E ley.bruxcounte: Unknown bits set in runtime_flags: 0x40000000
+11-11 14:52:12.945  1552  1713 E WindowManager: makeSurface WallpaperWindowToken{ca01038 token=android.os.Binder@ef9749b} windowType 2013
+11-11 14:52:12.954  2476  2476 E SimulationInteractor: tryGetAnimationPainterInstance error:com.oplus.painteranimationpanel.api.AnimPainterInstance
+11-11 14:52:12.961   910   910 E ORMS_HAL: open /sys/devices/platform/soc/soc:oplus-omrg/oplus-omrg0/ruler_enable failed(No such file or directory)
+11-11 14:52:12.964   910   910 E ORMS_HAL: open /sys/devices/platform/soc/soc:oplus-omrg/oplus-omrg0/ruler_enable failed(No such file or directory)
+11-11 14:52:12.966  1552  1952 E AthenaService: MemoryGuardAction: handleAppChange
+11-11 14:52:12.992  3176  3230 E oiface  : get gpu freq table failed
+11-11 14:52:12.996  3176  3230 E oiface  : get gpu freq table failed
+11-11 14:52:13.099   910   910 E ORMS_HAL: open /sys/devices/platform/soc/soc:oplus-omrg/oplus-omrg0/ruler_enable failed(No such file or directory)
+11-11 14:52:13.099   910   910 E ORMS_HAL: open /sys/devices/platform/soc/soc:oplus-omrg/oplus-omrg0/ruler_enable failed(No such file or directory)
+11-11 14:52:13.103 23322 23322 E MultiApp.Impl: OplusMultiAppImpl
+11-11 14:52:13.157 23322 23322 E ley.bruxcounte: ofbOpen failed with error=No such file or directory
+11-11 14:52:13.157 23322 23322 E ley.bruxcounte: sysOpen failed with error=No such file or directory
+11-11 14:52:13.193   949  3021 E HWComposer: getSupportedContentTypes: getSupportedContentTypes failed for display 0: Unsupported (8)
+11-11 14:52:13.226 20336 20561 E BLASTBufferQueue: BLASTBufferItemConsumer::onDisconnect()
+11-11 14:52:13.228  2476  2695 E BLASTBufferQueue: BLASTBufferItemConsumer::onDisconnect()
+11-11 14:52:13.264 23322 23354 E OplusCustomizeRestrictionManager: sInstance is null, start a new sInstance
+11-11 14:52:13.465  2563  2793 E AuthDialogHelper: CheckNotificationCanBeSetSecond: check com.debojyotikoley.bruxcounter , Notification master switch on, unable to pop dialog
+11-11 14:52:13.564   910   910 E ORMS_HAL: open /sys/devices/platform/soc/soc:oplus-omrg/oplus-omrg0/ruler_enable failed(No such file or directory)
+11-11 14:52:13.564   910   910 E ORMS_HAL: open /sys/devices/platform/soc/soc:oplus-omrg/oplus-omrg0/ruler_enable failed(No such file or directory)
+11-11 14:52:13.571 23322 23348 E OpenGLRenderer: fbcNotifyFrameComplete error: undefined symbol: fbcNotifyFrameComplete
+11-11 14:52:13.571 23322 23348 E OpenGLRenderer: fbcNotifyNoRender error: undefined symbol: fbcNotifyNoRender
+11-11 14:52:13.607  2256  2805 E BLASTBufferQueue: BLASTBufferItemConsumer::onDisconnect()
+11-11 14:52:14.902   910   910 E ORMS_HAL: open /sys/devices/platform/soc/soc:oplus-omrg/oplus-omrg0/ruler_enable failed(No such file or directory)
+11-11 14:52:16.158 16482 16571 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:16.160 16482 16571 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:16.163 16482 16571 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:16.166 16482 16571 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:16.168 16482 16571 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:16.170 16482 16571 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:16.172 16482 16571 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:16.174 16482 16571 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:16.176 16482 16571 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:16.919  1552  3605 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+11-11 14:52:18.006  1552  3657 E system_server: Cannot read thread CPU times for PID 1552
+11-11 14:52:18.020  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; CpuFgTime = -1214582 ms; CpuBgTime = 14190 ms.
+11-11 14:52:18.020  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; CpuKernelFgTime = -148419 ms; CpuKernelBgTime = 3667 ms.
+11-11 14:52:18.020  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; CpuUserFgTime = -1066163 ms ; CpuUserBgTime = 10523 ms.
+11-11 14:52:18.020  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; CpuFgPower = -96.72411070166665 mAh.; CpuBgPower = 0.8431286141666483 mAh.
+11-11 14:52:18.020  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; AlarmFgWakeupCount = 0; AlarmBgWakeupCount = 0
+11-11 14:52:18.020  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; JobFgCount = 0; JobBgCount = 0; JobFgTime = 0; JobBgTime = 0
+11-11 14:52:18.020  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; SyncFgCount = 0; SyncBgCount = 0; SyncFgTime = 0; SyncBgTime = 0
+11-11 14:52:18.020  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; WakeLockFgTime = 0 ms; WakeLockFgPower = 0.0 mAh.; WakeLockBgTime = 0 ms; WakeLockBgPower = 0.0 mAh.
+11-11 14:52:18.020  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; ScreenFgTime = 7019469 ms; ScreenFgPower = 175.486725 mAh.
+11-11 14:52:18.020  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; FgWifiRxBytes = -163714770 Bytes; BgWifiRxBytes = 61147732 Bytes; FgWifiTxBytes = -13985352 Bytes; BgWifiTxBytes = 4953790 Bytes; FgWifiRxPackets = -184192 ; BgWifiRxPackets = 68282 ; FgWifiTxPackets = -103388 ; BgWifiTxPackets = 37783 ; FgWiFiScanTimeMs = 0 ; BgWiFiScanTimeMs = 0 ; FgWiFiBatchScanTimeMs = 0 ; BgWiFiBatchScanTimeMs = 0 
+11-11 14:52:18.020  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; FgWifiRxPacketsPower = -0.972124457359314 mAh; BgWifiRxPacketsPower = 0.3603772222995758 mAh; FgWifiTxPacketsPower = -0.5456588864326477 mAh; BgWifiTxPacketsPower = 0.19941027462482452 mAh; FgWifiScanPower = 0.0 mAh; BgWifiScanPower = 0.0 mAh; FgWifiBatchScanPower = 0.0 mAh; BgWifiBatchScanPower = 0.0 mAh; FgWiFiTotalPower = -1.5177833437919617 mAh; BgWiFiTotalPower = 0.5597874969244003 mAh.
+11-11 14:52:18.020  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; FgGpsTime = 0 ms; BgGpsTime = 0 ms.
+11-11 14:52:18.020  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; FgGpsPower = 0.0 mAh; BgGpsPower = 0.0 mAh.
+11-11 14:52:18.021  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; FgSensorTime = 0 ms; BgSensorTime = 0 ms.
+11-11 14:52:18.021  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; FgSensorPower = 0.0 mAh; BgSensorPower = 0.0 mAh.
+11-11 14:52:18.021  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; FgCameraTime = 0 ms; BgCameraTime = 0 ms
+11-11 14:52:18.021  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; FgCameraPower = 0.0 mAh; BgCameraPower = 0.0 mAh
+11-11 14:52:18.021  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; FgFlashLightTime = 0 ms; BgFlashLightTime = 0 ms
+11-11 14:52:18.021  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; FgFlashLightPower = 0.0 mAh; BgFlashLightPower = 0.0 mAh
+11-11 14:52:22.058 23390 23390 E d.process.medi: Unknown bits set in runtime_flags: 0x40000000
+11-11 14:52:22.132 23401 23401 E on.gearhead:ca: Unknown bits set in runtime_flags: 0x40000000
+11-11 14:52:22.415 23401 23418 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:22.475 23422 23422 E gearhead:share: Unknown bits set in runtime_flags: 0x40000000
+11-11 14:52:22.607 23422 23436 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:22.721 23422 23436 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:22.721 23422 23436 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:22.730 23422 23422 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:22.733 23422 23422 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:22.738 23422 23422 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:22.741 23422 23422 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:22.743 23422 23422 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:22.745 23422 23422 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:22.749 23422 23422 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:22.752 23422 23422 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:22.755 23422 23422 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:22.760 23422 23422 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:22.768 23422 23422 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:22.798 23422 23422 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:22.801 23422 23422 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:22.805 23422 23422 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:22.810 23422 23422 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:22.814 23422 23422 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:22.816 23422 23422 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:22.819 23422 23422 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:22.821 23422 23422 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:22.823 23422 23422 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:22.826 23422 23422 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:22.832 23422 23422 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:23.810 23322 23354 E ReactNativeJS: [TypeError: undefined is not a function]
+11-11 14:52:23.812 23322 23348 E BLASTBufferQueue: BLASTBufferItemConsumer::onDisconnect()
+--------- beginning of crash
+11-11 14:52:23.817 23322 23355 E AndroidRuntime: FATAL EXCEPTION: mqt_v_native
+11-11 14:52:23.817 23322 23355 E AndroidRuntime: Process: com.debojyotikoley.bruxcounter, PID: 23322
+11-11 14:52:23.817 23322 23355 E AndroidRuntime: com.facebook.react.common.JavascriptException: TypeError: undefined is not a function, stack:
+11-11 14:52:23.817 23322 23355 E AndroidRuntime: onPress@1:1444695
+11-11 14:52:23.817 23322 23355 E AndroidRuntime: onAction@1:1195959
+11-11 14:52:23.817 23322 23355 E AndroidRuntime: 
+11-11 14:52:23.817 23322 23355 E AndroidRuntime: 	at com.facebook.react.modules.core.ExceptionsManagerModule.reportException(r8-map-id-bf47bd47cc21dc75d0f393962fd3356f56506ca0a1a7399bb962e5a33351be3a:104)
+11-11 14:52:23.817 23322 23355 E AndroidRuntime: 	at com.facebook.jni.NativeRunnable.run(Native Method)
+11-11 14:52:23.817 23322 23355 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:938)
+11-11 14:52:23.817 23322 23355 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+11-11 14:52:23.817 23322 23355 E AndroidRuntime: 	at com.facebook.react.bridge.queue.MessageQueueThreadHandler.dispatchMessage(r8-map-id-bf47bd47cc21dc75d0f393962fd3356f56506ca0a1a7399bb962e5a33351be3a:4)
+11-11 14:52:23.817 23322 23355 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:233)
+11-11 14:52:23.817 23322 23355 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:344)
+11-11 14:52:23.817 23322 23355 E AndroidRuntime: 	at com.facebook.react.bridge.queue.MessageQueueThreadImpl$Companion.startNewBackgroundThread$lambda$0(r8-map-id-bf47bd47cc21dc75d0f393962fd3356f56506ca0a1a7399bb962e5a33351be3a:29)
+11-11 14:52:23.817 23322 23355 E AndroidRuntime: 	at com.facebook.react.bridge.queue.MessageQueueThreadImpl$Companion.a(r8-map-id-bf47bd47cc21dc75d0f393962fd3356f56506ca0a1a7399bb962e5a33351be3a:1)
+11-11 14:52:23.817 23322 23355 E AndroidRuntime: 	at tk2.run(r8-map-id-bf47bd47cc21dc75d0f393962fd3356f56506ca0a1a7399bb962e5a33351be3a:459)
+11-11 14:52:23.817 23322 23355 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:1571)
+11-11 14:52:23.829   910   910 E ORMS_HAL: open /sys/devices/platform/soc/soc:oplus-omrg/oplus-omrg0/ruler_enable failed(No such file or directory)
+11-11 14:52:23.833   910   910 E ORMS_HAL: open /sys/devices/platform/soc/soc:oplus-omrg/oplus-omrg0/ruler_enable failed(No such file or directory)
+11-11 14:52:23.833   910   910 E ORMS_HAL: open /sys/devices/platform/soc/soc:oplus-omrg/oplus-omrg0/ruler_enable failed(No such file or directory)
+11-11 14:52:23.898  1552  1566 E TheiaManager: [tagL]: calling catchLog()..., focusedPid:2476 pids:[2476]
+11-11 14:52:23.909  1552  5472 E OplusTrack-ApkInfoUtil: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Object android.os.Bundle.get(java.lang.String)' on a null object reference
+11-11 14:52:23.912   949   949 E BpTransactionCompletedListener: Failed to transact (-32)
+11-11 14:52:23.916  1552  1952 E AthenaService: MemoryGuardAction: handleAppChange
+11-11 14:52:23.939  3176  3230 E oiface  : get gpu freq table failed
+11-11 14:52:23.941  3176  3230 E oiface  : get gpu freq table failed
+11-11 14:52:23.975 22884 22895 E WeatherS_PrivacyStatementExport: exp version old version  not support export privacy return false
+11-11 14:52:23.976 22884 22893 E WeatherS_PrivacyStatementExport: exp version old version  not support export privacy return false
+11-11 14:52:23.979 22884 22893 E WeatherS_WeatherCommonServiceProxy: getLocationCityInfo
+11-11 14:52:23.980 22884 22893 E WeatherS_LocalUtils: startAutoGetLocalCity bg location permission:false
+11-11 14:52:23.980 22884 22893 E WeatherS_LocalUtils: Unauthorized location permission-410005
+11-11 14:52:23.982 22884 22893 E WeatherS_LocalUtils: startAutoGetLocalCity has no locate city
+11-11 14:52:23.996   949   949 E BpTransactionCompletedListener: Failed to transact (-32)
+11-11 14:52:24.005  2476  2558 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:24.014  2476  2558 E Parcel  : Reading a NULL string not supported here.
+11-11 14:52:24.086  2476  2552 E ActivityThread: Failed to find provider info for content://com.nearme.instant.setting/notification
+11-11 14:52:24.435   910   910 E ORMS_HAL: open /sys/devices/platform/soc/soc:oplus-omrg/oplus-omrg0/ruler_enable failed(No such file or directory)
+11-11 14:52:24.860  2179  2212 E ActivityThread: Failed to find provider info for com.oplus.thirdkit
+11-11 14:52:24.861  2179  2212 E AbnormalAppMonitorController: callProvider errorUnknown authority com.oplus.thirdkit
+11-11 14:52:25.607  1552  2046 E OplusArpPeer_euclid_psw: ARP read failure: android.system.ErrnoException: read failed: EAGAIN (Try again)
+11-11 14:52:25.609  1552  2046 E OplusArpPeer_euclid_psw:  OplusArpPeer close
+11-11 14:52:27.062  1552  3605 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+11-11 14:52:28.026  1552  1737 E system_server: Cannot read thread CPU times for PID 1552
+11-11 14:52:28.040   592   601 E android.system.suspend@1.0-service: Error opening kernel wakelock stats for: wakeup0: Permission denied
+11-11 14:52:28.040   592   601 E android.system.suspend@1.0-service: Error opening kernel wakelock stats for: wakeup34: Permission denied
+11-11 14:52:28.041   592   601 E android.system.suspend@1.0-service: Error opening kernel wakelock stats for: wakeup24: Permission denied
+11-11 14:52:28.043   592   601 E android.system.suspend@1.0-service: Error opening kernel wakelock stats for: wakeup32: Permission denied
+11-11 14:52:28.043   592   601 E android.system.suspend@1.0-service: Error opening kernel wakelock stats for: wakeup22: Permission denied
+11-11 14:52:28.046   592   601 E android.system.suspend@1.0-service: Error opening kernel wakelock stats for: wakeup20: Permission denied
+11-11 14:52:28.048   592   601 E android.system.suspend@1.0-service: Error opening kernel wakelock stats for: wakeup19: Permission denied
+11-11 14:52:28.052   592   601 E android.system.suspend@1.0-service: Error opening kernel wakelock stats for: wakeup25: Permission denied
+11-11 14:52:28.054   592   601 E android.system.suspend@1.0-service: Error opening kernel wakelock stats for: wakeup33: Permission denied
+11-11 14:52:28.055   592   601 E android.system.suspend@1.0-service: Error opening kernel wakelock stats for: wakeup23: Permission denied
+11-11 14:52:28.057   592   601 E android.system.suspend@1.0-service: Error opening kernel wakelock stats for: wakeup31: Permission denied
+11-11 14:52:28.057   592   601 E android.system.suspend@1.0-service: Error opening kernel wakelock stats for: wakeup21: Permission denied
+11-11 14:52:28.953  1552  3623 E system_server: Cannot read thread CPU times for PID 1552
+11-11 14:52:28.978  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; CpuFgTime = -1214582 ms; CpuBgTime = 14190 ms.
+11-11 14:52:28.978  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; CpuKernelFgTime = -148419 ms; CpuKernelBgTime = 3667 ms.
+11-11 14:52:28.978  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; CpuUserFgTime = -1066163 ms ; CpuUserBgTime = 10523 ms.
+11-11 14:52:28.978  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; CpuFgPower = -96.72411070166665 mAh.; CpuBgPower = 0.8431286141666483 mAh.
+11-11 14:52:28.978  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; AlarmFgWakeupCount = 0; AlarmBgWakeupCount = 0
+11-11 14:52:28.978  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; JobFgCount = 0; JobBgCount = 0; JobFgTime = 0; JobBgTime = 0
+11-11 14:52:28.978  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; SyncFgCount = 0; SyncBgCount = 0; SyncFgTime = 0; SyncBgTime = 0
+11-11 14:52:28.978  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; WakeLockFgTime = 0 ms; WakeLockFgPower = 0.0 mAh.; WakeLockBgTime = 0 ms; WakeLockBgPower = 0.0 mAh.
+11-11 14:52:28.978  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; ScreenFgTime = 7030427 ms; ScreenFgPower = 175.760675 mAh.
+11-11 14:52:28.978  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; FgWifiRxBytes = -163714770 Bytes; BgWifiRxBytes = 61147732 Bytes; FgWifiTxBytes = -13985352 Bytes; BgWifiTxBytes = 4953790 Bytes; FgWifiRxPackets = -184192 ; BgWifiRxPackets = 68282 ; FgWifiTxPackets = -103388 ; BgWifiTxPackets = 37783 ; FgWiFiScanTimeMs = 0 ; BgWiFiScanTimeMs = 0 ; FgWiFiBatchScanTimeMs = 0 ; BgWiFiBatchScanTimeMs = 0 
+11-11 14:52:28.978  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; FgWifiRxPacketsPower = -0.972124457359314 mAh; BgWifiRxPacketsPower = 0.3603772222995758 mAh; FgWifiTxPacketsPower = -0.5456588864326477 mAh; BgWifiTxPacketsPower = 0.19941027462482452 mAh; FgWifiScanPower = 0.0 mAh; BgWifiScanPower = 0.0 mAh; FgWifiBatchScanPower = 0.0 mAh; BgWifiBatchScanPower = 0.0 mAh; FgWiFiTotalPower = -1.5177833437919617 mAh; BgWiFiTotalPower = 0.5597874969244003 mAh.
+11-11 14:52:28.978  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; FgGpsTime = 0 ms; BgGpsTime = 0 ms.
+11-11 14:52:28.979  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; FgGpsPower = 0.0 mAh; BgGpsPower = 0.0 mAh.
+11-11 14:52:28.979  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; FgSensorTime = 0 ms; BgSensorTime = 0 ms.
+11-11 14:52:28.979  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; FgSensorPower = 0.0 mAh; BgSensorPower = 0.0 mAh.
+11-11 14:52:28.979  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; FgCameraTime = 0 ms; BgCameraTime = 0 ms
+11-11 14:52:28.979  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; FgCameraPower = 0.0 mAh; BgCameraPower = 0.0 mAh
+11-11 14:52:28.979  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; FgFlashLightTime = 0 ms; BgFlashLightTime = 0 ms
+11-11 14:52:28.979  2563  3747 E Battery : AppStats: Uid = 10232; pkgName = com.debojyotikoley.bruxcounter; FgFlashLightPower = 0.0 mAh; BgFlashLightPower = 0.0 mAh
+11-11 14:52:29.430 23401 23418 E Parcel  : Reading a NULL string not supported here.

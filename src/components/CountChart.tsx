@@ -1,8 +1,16 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { LayoutChangeEvent, ScrollView, StyleSheet, Text, View } from 'react-native';
+import {
+    Alert,
+    LayoutChangeEvent,
+    Pressable,
+    ScrollView,
+    StyleSheet,
+    Text,
+    View,
+} from 'react-native';
 import Svg, { Circle, Line, Polyline, Text as SvgText } from 'react-native-svg';
 
-import { getAllResults, type SavedRow } from '../db';
+import { deleteResult, getAllResults, type SavedRow } from '../db';
 
 type Props = { reloadKey: number };
 
@@ -31,23 +39,54 @@ export function CountChart({ reloadKey }: Props) {
     const [rows, setRows] = useState<SavedRow[]>([]);
     const [selectedId, setSelectedId] = useState<number | null>(null);
     const [layoutWidth, setLayoutWidth] = useState(0);
+    const [localKey, setLocalKey] = useState(0);
+    const [loadError, setLoadError] = useState(false);
 
     useEffect(() => {
         let cancelled = false;
         getAllResults()
             .then((r) => {
                 if (cancelled) return;
+                setLoadError(false);
                 setRows(r);
                 setSelectedId((id) => (id !== null && r.some((x) => x.id === id) ? id : null));
             })
-            .catch((e: unknown) => console.warn('[chart] load failed', e));
+            .catch((e: unknown) => {
+                console.warn('[chart] load failed', e);
+                if (!cancelled) setLoadError(true);
+            });
         return () => {
             cancelled = true;
         };
-    }, [reloadKey]);
+    }, [reloadKey, localKey]);
 
     const onLayout = useCallback((e: LayoutChangeEvent) => {
         setLayoutWidth(Math.floor(e.nativeEvent.layout.width));
+    }, []);
+
+    const confirmDelete = useCallback((row: SavedRow) => {
+        Alert.alert(
+            'Delete this point?',
+            `${row.count} grinding events\n${row.file_name}\n${row.rec_date}`,
+            [
+                { text: 'Cancel', style: 'cancel' },
+                {
+                    text: 'Delete',
+                    style: 'destructive',
+                    onPress: () => {
+                        deleteResult(row.id)
+                            .then(() => setLocalKey((k) => k + 1))
+                            .catch((e: unknown) => {
+                                console.warn('[chart] delete failed', e);
+                                Alert.alert(
+                                    'Could not delete',
+                                    'The point was not deleted. Try again.'
+                                );
+                            });
+                    },
+                },
+            ]
+        );
     }, []);
 
     const scrolling = rows.length > MAX_FIT_POINTS;
@@ -94,6 +133,21 @@ export function CountChart({ reloadKey }: Props) {
     }, [rows, width]);
 
     const selected = rows.find((r) => r.id === selectedId) ?? null;
+
+    if (loadError && rows.length === 0) {
+        return (
+            <View style={styles.empty}>
+                <Text style={styles.errorText}>Could not load saved results.</Text>
+                <Pressable
+                    accessibilityRole="button"
+                    style={styles.retry}
+                    onPress={() => setLocalKey((k) => k + 1)}
+                >
+                    <Text style={styles.retryText}>Try again</Text>
+                </Pressable>
+            </View>
+        );
+    }
 
     if (rows.length === 0) {
         return (
@@ -174,6 +228,7 @@ export function CountChart({ reloadKey }: Props) {
                     r={18}
                     fill="transparent"
                     onPress={() => setSelectedId(p.row.id)}
+                    onLongPress={() => confirmDelete(p.row)}
                 />
             ))}
         </Svg>
@@ -190,6 +245,7 @@ export function CountChart({ reloadKey }: Props) {
                     svg
                 )}
             </View>
+            <Text style={styles.hint}>Tap a point for details. Long-press a point to delete it.</Text>
             {selected ? (
                 <View style={styles.card}>
                     <Text style={styles.cardCount}>{selected.count} grinding events</Text>
@@ -208,8 +264,18 @@ export function CountChart({ reloadKey }: Props) {
 
 const styles = StyleSheet.create({
     chartWrap: { height: HEIGHT, width: '100%' },
-    empty: { paddingVertical: 24 },
+    empty: { paddingVertical: 24, gap: 12 },
     emptyText: { fontSize: 15, color: '#6b7280' },
+    errorText: { fontSize: 15, color: '#b91c1c' },
+    retry: {
+        alignSelf: 'flex-start',
+        paddingVertical: 8,
+        paddingHorizontal: 14,
+        borderRadius: 8,
+        backgroundColor: '#e5e7eb',
+    },
+    retryText: { fontSize: 14, fontWeight: '600', color: '#111827' },
+    hint: { marginTop: 8, fontSize: 12, color: '#9ca3af' },
     card: {
         marginTop: 12,
         padding: 14,

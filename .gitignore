@@ -18,6 +18,7 @@ web-build/
 *.jks
 *.keystore
 *.mobileprovision
+.env
 
 # Generated files and logs
 *.orig.*

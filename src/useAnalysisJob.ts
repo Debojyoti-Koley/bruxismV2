@@ -1,15 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Alert, AppState } from 'react-native';
+import { Alert, AppState, ToastAndroid } from 'react-native';
 
 import BruxAnalyzer, {
   type JobResult,
   type ProgressEvent,
 } from '../modules/brux-analyzer';
-import { saveResult } from './db';
+import { getSetting, saveResult, setSetting } from './db';
 
 export function useAnalysisJob() {
   const [progress, setProgress] = useState<ProgressEvent | null>(null);
   const [savedVersion, setSavedVersion] = useState(0);
+  const [autosave, setAutosaveState] = useState(false);
   const queue = useRef<JobResult[]>([]);
   const seen = useRef<Set<string>>(new Set());
   const showing = useRef(false);
@@ -59,15 +60,41 @@ export function useAnalysisJob() {
       acknowledge();
     };
 
-    Alert.alert(
-      'Analysis complete',
-      `${result.count} grinding events found\n${result.episodes} episodes, ${result.possible} possible\nFile: ${result.fileName}`,
-      [
-        { text: 'Dismiss', style: 'cancel', onPress: acknowledge },
-        { text: 'Save', onPress: () => void save() },
-      ],
-      { cancelable: false }
-    );
+    const showSaveAlert = () => {
+      Alert.alert(
+        'Analysis complete',
+        `${result.count} grinding events found\n${result.episodes} episodes, ${result.possible} possible\nFile: ${result.fileName}`,
+        [
+          { text: 'Dismiss', style: 'cancel', onPress: acknowledge },
+          { text: 'Save', onPress: () => void save() },
+        ],
+        { cancelable: false }
+      );
+    };
+
+    void (async () => {
+      // Read the stored value at the moment the result is handled (live or pending).
+      let auto = false;
+      try {
+        auto = (await getSetting('autosave')) === '1';
+      } catch (e) {
+        console.warn('[settings] read autosave failed', e);
+      }
+      if (!auto) {
+        showSaveAlert();
+        return;
+      }
+      try {
+        await saveResult(result);
+      } catch (e) {
+        console.warn('[db] autosave failed', e);
+        showSaveAlert();
+        return;
+      }
+      ToastAndroid.show(`Saved: ${result.count} grinding events`, ToastAndroid.SHORT);
+      setSavedVersion((v) => v + 1);
+      acknowledge();
+    })();
   }, []);
 
   const enqueue = useCallback(
@@ -110,6 +137,29 @@ export function useAnalysisJob() {
     };
   }, [enqueue, sync]);
 
+  useEffect(() => {
+    let cancelled = false;
+    getSetting('autosave')
+      .then((v) => {
+        if (!cancelled) setAutosaveState(v === '1');
+      })
+      .catch((e: unknown) => console.warn('[settings] load autosave failed', e));
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const setAutosave = useCallback(async (value: boolean) => {
+    setAutosaveState(value);
+    try {
+      await setSetting('autosave', value ? '1' : '0');
+    } catch (e) {
+      console.warn('[settings] save autosave failed', e);
+      setAutosaveState(!value);
+      Alert.alert('Could not change the setting', 'Try again.');
+    }
+  }, []);
+
   const start = useCallback(async (uri: string, fileName: string) => {
     setProgress({ jobId: '', stage: 'uploading', progress: 0, fileName });
     try {
@@ -123,5 +173,12 @@ export function useAnalysisJob() {
     }
   }, []);
 
-  return { progress, busy: progress !== null, start, savedVersion };
+  return {
+    progress,
+    busy: progress !== null,
+    start,
+    savedVersion,
+    autosave,
+    setAutosave,
+  };
 }

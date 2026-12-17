@@ -1,9 +1,0 @@
-expo.modules.bruxanalyzer.brux-analyzer-pngs-0 C:\myProjects\br\modules\brux-analyzer\android\build\generated\res\pngs\debug
-expo.modules.bruxanalyzer.brux-analyzer-updated_navigation_xml-1 C:\myProjects\br\modules\brux-analyzer\android\build\generated\updated_navigation_xml\debug
-expo.modules.bruxanalyzer.brux-analyzer-mergeDebugResources-2 C:\myProjects\br\modules\brux-analyzer\android\build\intermediates\incremental\debug\mergeDebugResources\merged.dir
-expo.modules.bruxanalyzer.brux-analyzer-mergeDebugResources-3 C:\myProjects\br\modules\brux-analyzer\android\build\intermediates\incremental\debug\mergeDebugResources\stripped.dir
-expo.modules.bruxanalyzer.brux-analyzer-debug-4 C:\myProjects\br\modules\brux-analyzer\android\build\intermediates\merged_res\debug\mergeDebugResources
-expo.modules.bruxanalyzer.brux-analyzer-debug-5 C:\myProjects\br\modules\brux-analyzer\android\build\intermediates\packaged_res\debug\packageDebugResources
-expo.modules.bruxanalyzer.brux-analyzer-debug-6 C:\myProjects\br\modules\brux-analyzer\android\src\debug\res
-expo.modules.bruxanalyzer.brux-analyzer-main-7 C:\myProjects\br\modules\brux-analyzer\android\src\main\res
-gradleHome-0 C:\Users\deboj\.gradle

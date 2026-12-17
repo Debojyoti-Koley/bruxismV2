@@ -15,12 +15,26 @@ export type SavedRow = {
     created_at: string;
 };
 
+/** A result as stored in a backup file (no local id). */
+export type BackupRow = Omit<SavedRow, 'id'>;
+
+/** Current schema version, stored in PRAGMA user_version. */
+const SCHEMA_VERSION = 2;
+
 let dbPromise: Promise<SQLite.SQLiteDatabase> | null = null;
 
-function getDb(): Promise<SQLite.SQLiteDatabase> {
-    if (!dbPromise) {
-        dbPromise = (async () => {
-            const db = await SQLite.openDatabaseAsync('brux.db');
+/**
+ * Runs pending migrations once, inside one transaction.
+ * v1: results table (phones that already have it keep their data: CREATE IF NOT EXISTS).
+ * v2: settings table.
+ */
+async function migrate(db: SQLite.SQLiteDatabase): Promise<void> {
+    const row = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
+    const current = row?.user_version ?? 0;
+    if (current >= SCHEMA_VERSION) return;
+
+    await db.withTransactionAsync(async () => {
+        if (current < 1) {
             await db.execAsync(`
         CREATE TABLE IF NOT EXISTS results (
           id           INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -34,6 +48,22 @@ function getDb(): Promise<SQLite.SQLiteDatabase> {
           created_at   TEXT NOT NULL
         );
       `);
+        }
+        if (current < 2) {
+            await db.execAsync(
+                'CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);'
+            );
+        }
+        await db.execAsync(`PRAGMA user_version = ${SCHEMA_VERSION}`);
+    });
+    console.log(`[db] migrated user_version ${current} -> ${SCHEMA_VERSION}`);
+}
+
+function getDb(): Promise<SQLite.SQLiteDatabase> {
+    if (!dbPromise) {
+        dbPromise = (async () => {
+            const db = await SQLite.openDatabaseAsync('brux.db');
+            await migrate(db);
             return db;
         })().catch((e) => {
             dbPromise = null;
@@ -41,6 +71,24 @@ function getDb(): Promise<SQLite.SQLiteDatabase> {
         });
     }
     return dbPromise;
+}
+
+export async function getSetting(key: string): Promise<string | null> {
+    const db = await getDb();
+    const row = await db.getFirstAsync<{ value: string }>(
+        'SELECT value FROM settings WHERE key = ?',
+        [key]
+    );
+    return row?.value ?? null;
+}
+
+export async function setSetting(key: string, value: string): Promise<void> {
+    const db = await getDb();
+    await db.runAsync(
+        `INSERT INTO settings (key, value) VALUES (?, ?)
+     ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
+        [key, value]
+    );
 }
 
 export async function getAllResults(): Promise<SavedRow[]> {
@@ -83,4 +131,39 @@ export async function deleteResult(id: number): Promise<void> {
     const db = await getDb();
     await db.runAsync('DELETE FROM results WHERE id = ?', [id]);
     console.log(`[db] deleted row ${id}`);
+}
+
+/**
+ * Inserts backup rows with INSERT OR IGNORE on job_id, in one transaction.
+ * Never updates or deletes existing rows.
+ */
+export async function importRows(
+    rows: BackupRow[]
+): Promise<{ added: number; skipped: number }> {
+    const db = await getDb();
+    let added = 0;
+    await db.withTransactionAsync(async () => {
+        for (const r of rows) {
+            const res = await db.runAsync(
+                `INSERT OR IGNORE INTO results
+           (job_id, file_name, rec_date, count, episodes, possible, duration_sec, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+                [
+                    r.job_id,
+                    r.file_name,
+                    r.rec_date,
+                    r.count,
+                    r.episodes,
+                    r.possible,
+                    r.duration_sec,
+                    r.created_at,
+                ]
+            );
+            added += res.changes;
+        }
+    });
+    console.log(
+        `[db] import: ${rows.length} rows in file, ${added} added, ${rows.length - added} skipped`
+    );
+    return { added, skipped: rows.length - added };
 }
